@@ -1,0 +1,7 @@
+QUARTUS_VERSION = "18.1"
+
+# ---------------------------------------------------
+# Quartus Prime / Quartus II 18.1 project file
+#   revision: blink
+# ---------------------------------------------------
+PROJECT_REVISION = "blink"

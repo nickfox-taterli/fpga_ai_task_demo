@@ -1,0 +1,54 @@
+# ============================================================
+# blink.qsf -- Quartus II 18.1 settings (revision: blink)
+# Device: EP4CE10F17C8 (Cyclone IV E)
+# Top:    blink_top  (PLL hard-core + two blinking LEDs, active high)
+# ============================================================
+
+# ---------- 器件 ----------
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE10F17C8
+set_global_assignment -name TOP_LEVEL_ENTITY blink_top
+
+# ---------- 源文件 ----------
+set_global_assignment -name VERILOG_FILE rtl/blink_top.v
+set_global_assignment -name VERILOG_FILE rtl/pll_altpll.v
+set_global_assignment -name VERILOG_FILE rtl/blink_led.v
+set_global_assignment -name SDC_FILE blink.sdc
+
+# ---------- 引脚分配 ----------
+# 输入时钟 50 MHz
+set_location_assignment PIN_E1 -to clk
+# 两颗 LED,高电平点亮
+set_location_assignment PIN_A3 -to led[0]
+set_location_assignment PIN_A4 -to led[1]
+
+# ---------- I/O 标准 ----------
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[1]
+
+# ---------- 工作结温(商业级) ----------
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+
+# ---------- 闲置 / 配置选项 ----------
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_global_assignment -name RESERVE_ASDO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED"
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+
+# ---------- EDA 仿真(门级后仿真网表生成) ----------
+set_global_assignment -name EDA_SIMULATION_TOOL "ModelSim (Verilog)"
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
+set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
+
+# ---------- 分区(顶层默认分区) ----------
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+
+# ---------- 版本信息 ----------
+set_global_assignment -name LAST_QUARTUS_VERSION "18.1.0 Standard Edition"
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION "18.1"
+
+set_global_assignment -name EDA_NETLIST_WRITER_OUTPUT_DIR simulation/modelsim -section_id eda_simulation
